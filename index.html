@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Wang's Sample Biology Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for page changes */
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom styles for active nav link */
+        .nav-link.active {
+            background-color: #1D4ED8; /* A darker blue */
+            color: white;
+        }
+        /* Style for collapsible sections in webquest */
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl md:text-2xl font-bold text-blue-700">Mr. Wang's Biology Class</h1>
+                </div>
+                <nav class="hidden md:flex md:space-x-2">
+                    <a href="#" onclick="showPage('home')" class="nav-link active text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                    <a href="#" onclick="showPage('syllabus')" class="nav-link text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Syllabus</a>
+                    <a href="#" onclick="showPage('lessons')" class="nav-link text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Sample Lessons</a>
+                    <a href="#" onclick="showPage('webquest')" class="nav-link text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Webquest</a>
+                    <a href="#" onclick="showPage('resources')" class="nav-link text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Resources</a>
+                </nav>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-blue-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                 <a href="#" onclick="showPage('home')" class="block nav-link-mobile active text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-base font-medium">Home</a>
+                 <a href="#" onclick="showPage('syllabus')" class="block nav-link-mobile text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-base font-medium">Syllabus</a>
+                 <a href="#" onclick="showPage('lessons')" class="block nav-link-mobile text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-base font-medium">Sample Lessons</a>
+                 <a href="#" onclick="showPage('webquest')" class="block nav-link-mobile text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-base font-medium">Webquest</a>
+                 <a href="#" onclick="showPage('resources')" class="block nav-link-mobile text-gray-700 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-base font-medium">Resources</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <!-- Content for each page will be injected here by JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12">
+        <div class="container mx-auto py-4 px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>A resource for students, parents, and teachers.</p>
+            <p>Mr. Wang's Sample Biology Class</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Page Content Definitions ---
+        const pages = {
+            home: `
+                <div class="page-content bg-white p-6 md:p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-blue-800 mb-4">Welcome to Mr. Wang's Sample Biology Class</h2>
+                    <p class="text-lg mb-4">Welcome! This website serves as a central hub for my biology classes. Here you can find our course syllabus, sample lessons, interactive activities like our Webquest, and helpful resources to support your learning journey this year.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                            <h3 class="text-xl font-semibold text-blue-700 mb-2">For Students</h3>
+                            <p>Use this site to keep up with course materials. The Webquest section contains our unit on evolution. Check the resources page for helpful links for your projects.</p>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                            <h3 class="text-xl font-semibold text-green-700 mb-2">For Parents & Teachers</h3>
+                            <p>This site provides a transparent look at our curriculum. You can review the general syllabus, see examples of lessons, and explore the resources available to students.</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <img src="https://placehold.co/800x400/EBF4FF/3B82F6?text=Mr.+Wang's+Class" alt="Stylized image for a biology class" class="rounded-lg shadow-md mx-auto">
+                        <p class="text-sm text-gray-500 mt-2">Welcome to a year of discovery!</p>
+                    </div>
+                </div>
+            `,
+            syllabus: `
+                <div class="page-content bg-white p-6 md:p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-blue-800 mb-6">General Course Syllabus: Biology</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Course Description</h3>
+                            <p>This course is designed to provide a comprehensive introduction to the fundamental principles of biology. Topics will include cell biology, genetics, evolution, ecology, and human anatomy. The course emphasizes scientific inquiry, critical thinking, and laboratory skills.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Required Materials</h3>
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>3-ring binder (1.5 or 2 inches)</li>
+                                <li>Lined paper and graph paper</li>
+                                <li>Pens (blue or black ink) and pencils</li>
+                                <li>Scientific calculator</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Grading Policy</h3>
+                            <p>Grades are based on a point system. The approximate weight of each category is as follows:</p>
+                            <ul class="list-disc list-inside space-y-2 mt-2">
+                                <li><strong>Exams & Quizzes:</strong> 40%</li>
+                                <li><strong>Labs & Projects:</strong> 35%</li>
+                                <li><strong>Homework & Classwork:</strong> 25%</li>
+                            </ul>
+                        </div>
+                         <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Classroom Expectations</h3>
+                             <ul class="list-disc list-inside space-y-2">
+                                <li>Be respectful to your peers, the teacher, and the classroom environment.</li>
+                                <li>Come to class prepared and on time.</li>
+                                <li>Participate actively and collaboratively.</li>
+                                <li>Adhere to all lab safety rules.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Units of Study</h3>
+                            <p>We will cover several major units throughout the year. For detailed information on on of our units, <span class="font-bold">please see the "Webquest" section of this website</span>, which contains the interactive assignments and standards for our unit on Evolution.</p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            lessons: `
+                <div class="page-content bg-white p-6 md:p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-blue-800 mb-6">Sample Lab Activities</h2>
+                    <p class="text-lg mb-8">These documents provide examples of the types of hands-on labs we will conduct in this course. Click on a card to view the lab procedure.</p>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Lesson 1 -->
+                        <a href="https://drive.google.com/file/d/1Hxqtph-7hV0g_MFybbPjJwW4iD8ucyXz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="block bg-red-100 p-6 rounded-lg shadow-md hover:shadow-xl hover:scale-105 transition-transform duration-300">
+                            <h3 class="text-xl font-semibold text-red-800 mb-2">Flame Lab Test</h3>
+                            <p class="text-red-700">An inquiry into identifying unknown metallic salts based on the distinct colors they produce when heated.</p>
+                            <span class="inline-block mt-4 text-sm font-semibold text-white bg-red-600 px-3 py-1 rounded-full">View Lab</span>
+                        </a>
+                        <!-- Lesson 2 -->
+                        <a href="https://drive.google.com/file/d/1cQN1svkPHgcqxyif9V3gwUzHB9p578OQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="block bg-indigo-100 p-6 rounded-lg shadow-md hover:shadow-xl hover:scale-105 transition-transform duration-300">
+                            <h3 class="text-xl font-semibold text-indigo-800 mb-2">Pendulum Lab</h3>
+                            <p class="text-indigo-700">Investigating the factors that affect the period of a pendulum's swing, connecting physics to motion.</p>
+                            <span class="inline-block mt-4 text-sm font-semibold text-white bg-indigo-600 px-3 py-1 rounded-full">View Lab</span>
+                        </a>
+                        <!-- Lesson 3 -->
+                        <a href="https://drive.google.com/file/d/1xRTscoH6s_rizXXoFRwaDLf8Qyhu03VJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="block bg-teal-100 p-6 rounded-lg shadow-md hover:shadow-xl hover:scale-105 transition-transform duration-300">
+                            <h3 class="text-xl font-semibold text-teal-800 mb-2">Pigment Chemistry Lab</h3>
+                            <p class="text-teal-700">Looking at pigments through history and their physical and chemical properties.</p>
+                            <span class="inline-block mt-4 text-sm font-semibold text-white bg-teal-600 px-3 py-1 rounded-full">View Lab</span>
+                        </a>
+                    </div>
+                </div>
+            `,
+            webquest: `
+                <div class="page-content bg-white p-6 md:p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-blue-800 mb-2">Webquest: Evolutionary Blueprints</h2>
+                    <p class="text-lg italic text-gray-600 mb-6">An interactive quest into the world of convergent evolution.</p>
+                   
+                    <div class="mb-8 p-6 bg-yellow-50 rounded-lg border border-yellow-300">
+                        <h3 class="text-2xl font-semibold text-yellow-800 mb-3">Next Generation Science Standards (NGSS)</h3>
+                        <p class="font-bold text-gray-700">This webquest is built to address the following standard:</p>
+                        <div class="mt-4 p-4 bg-white rounded-md shadow-inner">
+                            <p class="font-semibold text-lg text-gray-800">
+                                <a href="https://www.nextgenscience.org/pe/hs-ls4-4-biological-evolution-unity-and-diversity" target="_blank" rel="noopener noreferrer" class="text-gray-800 hover:text-blue-700 underline">
+                                    HS-LS4-4: Natural Selection and Adaptation
+                                </a>
+                            </p>
+                            <p class="mt-2 text-gray-700">"Construct an explanation based on evidence for how natural selection leads to adaptation of populations"</p>
+                        </div>
+                        <p class="mt-4 text-gray-600">As you complete this quest, you will be gathering evidence and building explanations to show how different animals have independently evolved similar solutions to thrive in their environments, directly meeting the goal of this standard.</p>
+                    </div>
+                    
+                    <!-- Introduction -->
+                    <div class="mb-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">Introduction: Welcome, Evolutionary Detectives!</h3>
+                        <p>Have you ever noticed that a dolphin and a shark look very similar, even though one is a mammal and the other is a fish? They are separated by hundreds of millions of years of evolution. So why do they share the same basic body plan?</p>
+                        <p class="mt-2">The answer lies in <span class="font-bold">convergent evolution</span>. This is the process where similar environmental pressures and lifestyles lead to the evolution of similar traits in completely different species. In this webquest, you will investigate how the environment acts as an architect, guiding different animals toward similar "blueprints" for survival.</p>
+                    </div>
+
+                    <!-- Task -->
+                    <div class="mb-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                         <h3 class="text-2xl font-semibold text-blue-800 mb-3">Your Mission</h3>
+                         <p>Your team's mission is to create a digital museum exhibit (using Google Slides or a similar tool). Your exhibit must:</p>
+                         <ul class="list-disc list-inside mt-2 space-y-2">
+                            <li>Analyze <span class="font-bold">two different examples</span> of convergent evolution.</li>
+                            <li>For each example, explain how a specific <span class="font-bold">environmental pressure</span> led to a similar anatomical solution in two unrelated species.</li>
+                            <li>Include a section on <span class="font-bold">"Biomimicry,"</span> showing how engineers have copied one of these evolutionary solutions to solve a human problem.</li>
+                            <li>Design a new, <span class="font-bold">fictional creature</span> that is adapted to a specific, challenging environment that you choose.</li>
+                         </ul>
+                    </div>
+                    
+                    <!-- Process -->
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">Process: Step-by-Step Guide</h3>
+                        <div class="space-y-4">
+                            <!-- Step 1 -->
+                            <div class="border rounded-lg">
+                                <button onclick="toggleCollapsible(this)" class="w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold rounded-t-lg focus:outline-none flex justify-between items-center">
+                                    Step 1: Define Your Terms
+                                    <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="collapsible-content p-4 bg-white rounded-b-lg">
+                                    <p>Before you begin, use the provided resources to define the following key terms in your own words:</p>
+                                    <ul class="list-disc list-inside mt-2 space-y-1 font-mono">
+                                        <li>Natural Selection</li>
+                                        <li>Convergent Evolution</li>
+                                        <li>Analogous Trait (e.g., wings of a bird and an insect)</li>
+                                        <li>Homologous Trait (e.g., arm of a human and wing of a bat)</li>
+                                        <li>Environmental Pressure</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Step 2 -->
+                            <div class="border rounded-lg">
+                                <button onclick="toggleCollapsible(this)" class="w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold rounded-t-lg focus:outline-none flex justify-between items-center">
+                                    Step 2: Choose Your Case Studies
+                                    <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="collapsible-content p-4 bg-white rounded-b-lg">
+                                    <p>Select <span class="font-bold">two pairs</span> of animals from the list below to investigate for your museum exhibit.</p>
+                                    <p class="mt-2 font-semibold">Case Study Pairs:</p>
+                                    <ul class="list-disc list-inside mt-2 space-y-1">
+                                        <li>Shark (fish) and Dolphin (mammal)</li>
+                                        <li>Hummingbird (bird) and Hummingbird Moth (insect)</li>
+                                        <li>Thylacine/Tasmanian Tiger (marsupial) and Wolf (placental mammal)</li>
+                                        <li>Octopus (mollusk) and Human (mammal) - Focus on the eye</li>
+                                        <li>Bat (mammal) and Bird (dinosauria) - Focus on the wing structure</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Step 3 -->
+                             <div class="border rounded-lg">
+                                <button onclick="toggleCollapsible(this)" class="w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold rounded-t-lg focus:outline-none flex justify-between items-center">
+                                    Step 3: Conduct Your Research
+                                    <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="collapsible-content p-4 bg-white rounded-b-lg">
+                                    <p>For each pair, answer the following questions using the resources provided:</p>
+                                    <ul class="list-decimal list-inside mt-2 space-y-2">
+                                        <li><span class="font-semibold">The Organisms:</span> What are the two organisms? Are they closely related on the tree of life?</li>
+                                        <li><span class="font-semibold">The Environment:</span> What is the environment or lifestyle they share? What specific challenge does it present (e.g., the need to fly, see clearly underwater, move quickly, etc.)?</li>
+                                        <li><span class="font-semibold">The Adaptation:</span> What similar anatomical trait (body part) did they both evolve? How does this trait help them overcome the environmental challenge?</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Step 4 -->
+                             <div class="border rounded-lg">
+                                <button onclick="toggleCollapsible(this)" class="w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold rounded-t-lg focus:outline-none flex justify-between items-center">
+                                    Step 4: Connect to the Real World (Biomimicry)
+                                    <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="collapsible-content p-4 bg-white rounded-b-lg">
+                                    <p>Choose one of the adaptations you researched. Investigate how humans have copied that design from nature to create a technology.</p>
+                                    <div class="mt-3 space-y-2 text-sm bg-gray-50 p-3 rounded-md">
+                                        <p><span class="font-semibold">Example:</span> How the shape of a hummingbird's beak influenced the design of high-speed trains or medical needles.</p>
+                                        <p><span class="font-semibold">Example:</span> How the study of shark skin (dermal denticles) has led to bacteria-resistant surfaces for hospitals and faster swimsuits.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Step 5 -->
+                             <div class="border rounded-lg">
+                                <button onclick="toggleCollapsible(this)" class="w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold rounded-t-lg focus:outline-none flex justify-between items-center">
+                                    Step 5: Design a Creature
+                                    <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="collapsible-content p-4 bg-white rounded-b-lg">
+                                    <p>As a team, choose one of the fictional environments below and design a creature that could live there.</p>
+                                    <ul class="list-disc list-inside mt-2 space-y-1">
+                                        <li><span class="font-semibold">Environment A:</span> A planet with extremely high gravity and a thick, soupy atmosphere.</li>
+                                        <li><span class="font-semibold">Environment B:</span> A world of dark, underground caves filled with both water and air pockets.</li>
+                                        <li><span class="font-semibold">Environment C:</span> The metallic, windswept surface of a world with no liquid water.</li>
+                                    </ul>
+                                    <p class="mt-3">Draw your creature and write a brief description explaining how three of its anatomical features are adaptations that help it survive in that specific environment.</p>
+                                </div>
+                            </div>
+                            <!-- Step 6 -->
+                            <div class="border rounded-lg">
+                                <button onclick="toggleCollapsible(this)" class="w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold rounded-t-lg focus:outline-none flex justify-between items-center">
+                                    Step 6: Build Your Museum Exhibit
+                                    <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="collapsible-content p-4 bg-white rounded-b-lg">
+                                    <p>Combine all your research, images, and your creature design into a final presentation. Make it clear, engaging, and informative for your classmates.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Evaluation -->
+                    <div class="mb-8 p-6 bg-green-50 rounded-lg border border-green-200">
+                        <h3 class="text-2xl font-semibold text-green-800 mb-3">Evaluation: How You'll Be Scored</h3>
+                        <p>Your digital museum exhibit will be evaluated on:</p>
+                        <ul class="list-disc list-inside mt-2 space-y-2">
+                            <li><span class="font-bold">Scientific Explanation:</span> Do you accurately explain how natural selection led to the adaptations?</li>
+                            <li><span class="font-bold">Evidence:</span> Do you clearly connect the environmental pressure to the anatomical trait for both case studies?</li>
+                            <li><span class="font-bold">Real-World Application:</span> Is your biomimicry example well-researched and clearly explained?</li>
+                            <li><span class="font-bold">Creativity & Synthesis:</span> Is your creature design thoughtful and well-defended with evolutionary reasoning?</li>
+                            <li><span class="font-bold">Clarity:</span> Is your final presentation organized, clear, and easy to understand?</li>
+                        </ul>
+                    </div>
+
+                    <!-- Conclusion -->
+                    <div class="p-6 bg-gray-800 text-white rounded-lg">
+                        <h3 class="text-2xl font-semibold mb-3">Conclusion</h3>
+                        <p>By completing this mission, you will have seen firsthand how evolution is not a random process. It is a powerful force that finds elegant solutions to the problems of survival, sometimes discovering the same "blueprint" more than once. You will be able to look at the natural world and see the story of adaptation written on every living thing.</p>
+                    </div>
+                </div>
+            `,
+            resources: `
+                <div class="page-content bg-white p-6 md:p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-blue-800 mb-6">Online Resources</h2>
+                    <p class="text-lg mb-8">Use these trusted sources to complete your Webquest and explore the topic of evolution further. These sites provide reliable information for your research.</p>
+                    <div class="space-y-4">
+                        <a href="https://evolution.berkeley.edu/evolibrary/home.php" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 bg-gray-50 rounded-lg border hover:bg-gray-100 hover:shadow-md transition-all">
+                            <div class="flex-shrink-0 mr-4">
+                               <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-9-5.747h18"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.575 6.253c3.516-.922 7.553-.922 11.07 0M4.575 17.747c3.516.922 7.553.922 11.07 0"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21.25c-4.142 0-7.5-3.358-7.5-7.5s3.358-7.5 7.5-7.5 7.5 3.358 7.5 7.5-3.358 7.5-7.5 7.5z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-blue-800">Understanding Evolution (Berkeley)</h3>
+                                <p class="text-gray-600">An excellent resource for all key evolutionary concepts.</p>
+                            </div>
+                        </a>
+                        <a href="https://www.youtube.com/c/pbsseons" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 bg-gray-50 rounded-lg border hover:bg-gray-100 hover:shadow-md transition-all">
+                            <div class="flex-shrink-0 mr-4">
+                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-red-800">PBS Eons (YouTube Channel)</h3>
+                                <p class="text-gray-600">Search for videos on convergent evolution, thylacines, and other relevant topics.</p>
+                            </div>
+                        </a>
+                        <a href="https://asknature.org/" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 bg-gray-50 rounded-lg border hover:bg-gray-100 hover:shadow-md transition-all">
+                            <div class="flex-shrink-0 mr-4">
+                                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-green-800">Ask Nature</h3>
+                                <p class="text-gray-600">A database of technologies inspired by nature (for the biomimicry section).</p>
+                            </div>
+                        </a>
+                        <a href="https://www.onezoom.org/" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 bg-gray-50 rounded-lg border hover:bg-gray-100 hover:shadow-md transition-all">
+                            <div class="flex-shrink-0 mr-4">
+                                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-purple-800">OneZoom Tree of Life Explorer</h3>
+                                <p class="text-gray-600">A tool to see how different species are related.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            `
+        };
+
+        // --- Core Navigation and UI Logic ---
+
+        const mainContent = document.getElementById('main-content');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileNavLinks = document.querySelectorAll('.nav-link-mobile');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Function to display a page
+        function showPage(pageName) {
+            if (pages[pageName]) {
+                mainContent.innerHTML = pages[pageName];
+                updateActiveLink(pageName);
+                // Close mobile menu on navigation
+                mobileMenu.classList.add('hidden');
+            } else {
+                mainContent.innerHTML = `<p class="text-red-500">Error: Page not found.</p>`;
+            }
+        }
+        
+        // Function to update the active state of navigation links
+        function updateActiveLink(pageName) {
+            // Desktop nav
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick').includes(`'${pageName}'`)) {
+                    link.classList.add('active');
+                }
+            });
+            // Mobile nav
+            mobileNavLinks.forEach(link => {
+                link.classList.remove('active', 'bg-blue-700', 'text-white');
+                 if (link.getAttribute('onclick').includes(`'${pageName}'`)) {
+                    link.classList.add('active', 'bg-blue-700', 'text-white');
+                }
+            });
+        }
+        
+        // Toggle mobile menu
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Function to toggle collapsible sections in the webquest
+        function toggleCollapsible(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close any other open sections first for a cleaner accordion effect
+                document.querySelectorAll('.collapsible-content').forEach(item => {
+                    item.style.maxHeight = null;
+                    item.previousElementSibling.querySelector('svg').style.transform = 'rotate(0deg)';
+                });
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- Initial Page Load ---
+        // Load the home page by default when the script runs
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+
+    </script>
+</body>
+</html>
