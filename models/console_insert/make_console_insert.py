@@ -4,7 +4,7 @@
 Starts from jknutter's "Tesla Model 3 & Y Console storage bin (Pre 2021)"
 (MakerWorld, CC BY-NC-SA, itself a remix of Printables model 430572) and
 keeps every exterior surface unchanged: tapered walls, top rim with ears,
-lowered front rim and the slotted front pattern. Only the inside is rebuilt.
+lowered front rim and the diamond vent pattern. Only the inside is rebuilt.
 
 New layout (looking down, +y toward the tall rim with the ears):
 
@@ -21,13 +21,18 @@ New layout (looking down, +y toward the tall rim with the ears):
     lower than the mouse so you can pinch its top 20 mm.
   * The floss sits on a raised floor in the tapered cell by the right wall.
   * The whole back half is one pocket for a separately printed trash bin.
+  * Under the mouse and floss shelves the insert is hollow. A little tree
+    guardian (tree_guardian.py) stands in there holding both shelves up:
+    its left hand and head sprout press on the mouse shelf, and its right
+    arm reaches through an arched doorway and up to the floss shelf. Arched
+    windows in the trash pocket's front wall show it when the bin is out.
 
 Outputs (print both upright, as saved):
     console_insert.3mf     the modified insert
     console_trash_bin.3mf  the lift-out trash bin
 
 Usage: python make_console_insert.py ORIGINAL.3mf [--outdir DIR]
-Requires numpy and manifold3d.
+Requires numpy, scipy, scikit-image and manifold3d.
 """
 
 import argparse
@@ -36,6 +41,8 @@ import zipfile
 
 import numpy as np
 import manifold3d as mf
+
+import tree_guardian
 
 # ---- original geometry (measured from the source model) -------------------
 FLOOR_Z = 2.0          # top of the original 2 mm floor
@@ -52,6 +59,13 @@ D3 = (50.5, 52.5)      # mouse | floss      (29 mm mouse cell)
 MOUSE_FLOOR = 51.0     # 107 mm mouse -> top at 158 (front rim is 160)
 FLOSS_FLOOR = 83.0     # ~55 mm dispenser -> top at ~138
 LOW_DIV_TOP = 138.0    # dividers beside the mouse stop here (finger room)
+
+# ---- tree guardian in the hollow space under the mouse and floss shelves ----
+SHELF = 2.0            # shelf thickness left over the hollow pockets
+GUARD_X, GUARD_Y = 36.0, -29.5   # where the guardian stands (trunk centre)
+ARM_X = 60.0           # its right arm's upright branch, in the floss pocket
+DOOR = dict(y_half=7.0, z0=14.0, z1=34.0)             # arch in the mouse|floss wall
+WINDOWS = ((24.0, 48.0, 5.0, 35.0), (55.0, 64.0, 8.0, 70.0))   # x0, x1, z0, z1
 
 # ---- trash bin -------------------------------------------------------------
 BIN_GAP = 0.6          # side clearance to the pocket
@@ -96,6 +110,28 @@ def box(x0, x1, y0, y1, z0, z1):
     return mf.Manifold.cube((x1 - x0, y1 - y0, z1 - z0)).translate((x0, y0, z0))
 
 
+def pointed_arch(u0, u1, z0, z1):
+    """Arch outline in the (u, z) plane: sides at u0 and u1 up to z1, then
+    45-degree slopes to an apex, so it prints without support."""
+    uc, h = (u0 + u1) / 2, (u1 - u0) / 2
+    return mf.CrossSection([[(u0, z0), (u1, z0), (u1, z1), (uc, z1 + h), (u0, z1)]])
+
+
+def arch_hole(u0, u1, z0, z1, t0, t1, along):
+    """Arch-shaped prism through a wall: `along` "y" means u is x and the
+    prism spans y t0..t1; "x" means u is y and it spans x t0..t1."""
+    m = mf.Manifold.extrude(pointed_arch(u0, u1, z0, z1), t1 - t0).rotate((90, 0, 0))
+    if along == "y":                                   # (u, z, t) -> (u, -t, z)
+        return m.translate((0, t1, 0))
+    return m.rotate((0, 0, 90)).translate((t0, 0, 0))  # -> (t, u, z)
+
+
+def vaulted(x0, x1, y0, y1, z0, z1, c0, c1):
+    """Box whose ceiling edges at x0 / x1 are 45-degree chamfers c0 / c1."""
+    return mf.Manifold.batch_hull([box(x0, x1, y0, y1, z0, z1 - max(c0, c1)),
+                                   box(x0 + c0, x1 - c1, y0, y1, z1 - 0.01, z1)])
+
+
 def inner_section(orig, z):
     """Inner wall outline at height z (outer convex outline minus the wall)."""
     return orig.slice(z).hull().offset(-WALL, mf.JoinType.Round, circular_segments=64)
@@ -123,7 +159,26 @@ def build(orig):
     cut = mf.Manifold.batch_boolean(cuts, mf.OpType.Add) ^ cavity
     insert = solid - cut
 
-    # 3) lift-out trash bin, following the pocket's tapered walls
+    # 3) hollow out the space under the mouse and floss shelves, open a
+    #    doorway between the two pockets and windows into the trash pocket,
+    #    then stand the tree guardian in there holding both shelves up
+    zc_m, zc_f = MOUSE_FLOOR - SHELF, FLOSS_FLOOR - SHELF
+    yw0, yw1 = STRIP_BACK - 0.4, STRIP_BACK + DIV + 0.4
+    hollow = [
+        vaulted(D2[1], D3[0], yf, STRIP_BACK, FLOOR_Z, zc_m, 4.0, 4.0),  # under mouse
+        vaulted(D3[1], big, yf, STRIP_BACK, FLOOR_Z, zc_f, 3.0, 0.0),    # under floss
+        arch_hole(GUARD_Y - DOOR["y_half"], GUARD_Y + DOOR["y_half"], DOOR["z0"],
+                  DOOR["z1"], D3[0] - 0.5, D3[1] + 0.5, "x"),
+    ] + [arch_hole(x0, x1, z0, z1, yw0, yw1, "y") for x0, x1, z0, z1 in WINDOWS]
+    insert = insert - (mf.Manifold.batch_boolean(hollow, mf.OpType.Add) ^ cavity)
+
+    figure = tree_guardian.make(GUARD_X, GUARD_Y, FLOOR_Z, zc_m, zc_f, ARM_X)[0]
+    floor = mf.Manifold.extrude(in_bot, FLOOR_Z - 0.4).translate((0, 0, 0.5))
+    room = (box(D2[1], D3[1], yf, STRIP_BACK, 0.0, zc_m + 1.0)
+            + box(D3[0], big, yf, STRIP_BACK, 0.0, zc_f + 1.0)) ^ (cavity + floor)
+    insert = insert + (figure ^ room)
+
+    # 4) lift-out trash bin, following the pocket's tapered walls
     def pocket(cs):
         half = mf.CrossSection.square((2 * big, big)).translate((-big, STRIP_BACK + DIV))
         return cs ^ half
